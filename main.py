@@ -9,11 +9,17 @@ from pathlib import Path
 
 NAME = "Gallowsaint"
 
+# The gate allows 1-60 UTF-8 characters; the name is one word, 11 bytes,
+# which also wins the exact-tie break (fewer bytes) against longer names.
+MAX_CHARS = 60
+
 
 def main() -> None:
-    if not 1 <= len(NAME) <= 60:
+    if not NAME.strip():
+        raise SystemExit("boss name must not be only white space")
+    if not 1 <= len(NAME) <= MAX_CHARS:
         raise SystemExit(
-            f"boss name is {len(NAME)} characters, outside the 1-60 limit"
+            f"boss name is {len(NAME)} characters, outside the 1-{MAX_CHARS} limit"
         )
     if len(NAME.split()) != 1:
         raise SystemExit("boss name must be a single word")
